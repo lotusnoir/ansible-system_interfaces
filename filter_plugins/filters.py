@@ -209,13 +209,13 @@ def bond_check(context, interface):
         }
         interface_mode = str(interface["bond_mode"])
         interface_mode = mode_lookup.get(interface_mode, interface_mode)
-        if interface_mode != fact["mode"]:
+        if interface_mode != fact_mode:
             return _fail("Bond interface %s has incorrect bond mode" % device)
 
     # Bond miimon
     if interface.get("bond_miimon"):
         fact_miimon = fact["miimon"]
-        if str(interface["bond_miimon"]) != fact["miimon"]:
+        if str(interface["bond_miimon"]) != fact_miimon:
             return _fail("Bond interface %s has incorrect miimon" % device)
 
     # Bond slaves
