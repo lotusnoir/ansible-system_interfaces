@@ -4,6 +4,7 @@
     pkg: '{{ interfaces_pkgs }}'
     state: '{{ interfaces_pkg_state }}'
     update_cache: true
+    cache_valid_time: 3600
   tags: package
   become: true
 
@@ -13,6 +14,7 @@
     pkg: vlan
     state: '{{ interfaces_pkg_state }}'
     update_cache: true
+    cache_valid_time: 3600
   when: >
     all_interfaces |
     selectattr('device', 'match', vlan_interface_regex) |
