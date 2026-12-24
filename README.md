@@ -35,12 +35,22 @@ Mean time spent in the role during its CI tests, in a container. The second run 
 
 | Distribution | First run | Second run | Tests |
 |--------------|----------:|-----------:|------:|
-| debian11 | 37.0 s | 26.9 s | 1 |
-| debian12 | 21.7 s | 11.2 s | 1 |
-| debian13 | 43.2 s | 27.2 s | 1 |
-| oraclelinux10 | 11.3 s | 9.2 s | 1 |
-| oraclelinux8 | 65.4 s | 29.7 s | 1 |
-| **Mean** | **35.7 s** | **20.8 s** | 5 |
+| debian11 | 40.8 s | 24.6 s | 1 |
+| debian12 | 13.9 s | 6.9 s | 1 |
+| debian13 | 51.3 s | 21.2 s | 1 |
+| oraclelinux10 | 6.5 s | 5.1 s | 1 |
+| oraclelinux8 | 74.0 s | 47.2 s | 1 |
+| oraclelinux9 | 31.2 s | 25.4 s | 1 |
+| redhat10 | 7.0 s | 5.0 s | 1 |
+| redhat8 | 65.0 s | 34.8 s | 1 |
+| redhat9 | 30.0 s | 17.4 s | 1 |
+| rocky10 | 6.8 s | 5.3 s | 1 |
+| rocky8 | 67.1 s | 26.9 s | 1 |
+| rocky9 | 29.8 s | 23.2 s | 1 |
+| ubuntu22 | 54.7 s | 33.9 s | 1 |
+| ubuntu24 | 43.5 s | 29.7 s | 1 |
+| ubuntu26 | 11.4 s | 7.4 s | 1 |
+| **Mean** | **35.5 s** | **20.9 s** | 15 |
 
 ## Role variables
 
