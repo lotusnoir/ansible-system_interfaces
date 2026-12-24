@@ -75,10 +75,10 @@ down ip route del {{ route }}
 {%       set rule_str = 'to ' ~ rule.to %}
 {%     endif %}
 {%     if rule.from is defined %}
-{%       set rule_str = 'from ' ~ rule.from %}
+{%       set rule_str = 'from ' ~ rule.from ~ (' ' ~ rule_str if rule.to is defined else '') %}
 {%     endif %}
 {%     if rule.table is defined %}
-{%       set rule_str = rule_str ~ ' table' ~ rule.table %}
+{%       set rule_str = rule_str ~ ' table ' ~ rule.table %}
 {%     endif %}
 {%   else %}
 {%     set rule_str = rule %}

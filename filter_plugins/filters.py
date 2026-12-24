@@ -110,8 +110,9 @@ def _interface_check(context, interface, interface_type=None):
         if len(fact_address) == 0:
             return _fail("Interface %s has no IPv6 address" % device)
 
+        prefix = str(interface["ip6"].get("prefix", interface["ip6"].get("netmask", 64)))
         for item in fact_address:
-            if item["address"] == interface["ip6"]["address"] and item["prefix"] == str(interface["ip6"]["prefix"]):
+            if item["address"] == interface["ip6"]["address"] and item["prefix"] == prefix:
                 break
         else:
             return _fail("Interface %s has incorrect IPv6 address" % device)

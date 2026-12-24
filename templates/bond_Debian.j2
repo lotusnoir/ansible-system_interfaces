@@ -55,10 +55,7 @@ bond-xmit-hash-policy {{ item.bond_xmit_hash_policy }}
 {% if item.bond_primary is defined %}
 bond-primary {{ item.bond_primary }}
 {% endif %}
-{% if item.bond_slaves is defined and item.bond_mode | default == 'active-backup' %}
-bond-slaves none
-{% endif %}
-{% if item.bond_slaves is defined and item.bond_mode | default == '802.3ad' %}
+{% if item.bond_slaves | default([]) | length > 0 %}
 bond-slaves {{ item.bond_slaves|join(' ') }}
 {% endif %}
 
@@ -97,10 +94,10 @@ down ip route del {{ route }}
 {%       set rule_str = 'to ' ~ rule.to %}
 {%     endif %}
 {%     if rule.from is defined %}
-{%       set rule_str = 'from ' ~ rule.from %}
+{%       set rule_str = 'from ' ~ rule.from ~ (' ' ~ rule_str if rule.to is defined else '') %}
 {%     endif %}
 {%     if rule.table is defined %}
-{%       set rule_str = rule_str ~ ' table' ~ rule.table %}
+{%       set rule_str = rule_str ~ ' table ' ~ rule.table %}
 {%     endif %}
 {%   else %}
 {%     set rule_str = rule %}

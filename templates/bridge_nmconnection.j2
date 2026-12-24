@@ -68,12 +68,7 @@ route{{ loop.index }}_options={{ route_options | join(',') }}
 {%   if rule is mapping %}
 {#     networkmanager wants a table id, so we need to find it in interfaces_route_tables #}
 {%     set table_id = (interfaces_route_tables | selectattr('name', 'equalto', rule.table) | first).id %}
-{%     if rule.to is defined %}
-routing-rule{{ loop.index }}=priority {{ rule.priority | default(32765 - loop.index0) }} to {{ rule.to }} table {{ table_id }}
-{%     endif %}
-{%     if rule.from is defined %}
-routing-rule{{ loop.index }}=priority {{ rule.priority | default(32765 - loop.index0) }} from {{ rule.from }} table {{ table_id }}
-{%     endif %}
+routing-rule{{ loop.index }}=priority {{ rule.priority | default(32765 - loop.index0) }}{{ ' from ' ~ rule.from if rule.from is defined else '' }}{{ ' to ' ~ rule.to if rule.to is defined else '' }} table {{ table_id }}
 {%   else %}
 routing-rule{{ loop.index }}=priority {{ 32765 - loop.index0 }} {{ rule }}
 {%   endif %}
@@ -96,8 +91,9 @@ dns-search={{ item.dnssearch }}
 [ipv6]
 {% if item.ip6 is defined %}
 method={{ (item.bootproto == 'static') | ternary('manual', 'auto') }}
-{%   if item.ip6.address is defined and item.ip6.netmask is defined %}
-address1={{ (item.ip6.address ~'/'~ item.ip6.netmask) | ansible.utils.ipaddr('host/prefix') }}
+{%   set prefix = item.ip6.prefix | default(item.ip6.netmask | default(64)) %}
+{%   if item.ip6.address is defined %}
+address1={{ (item.ip6.address ~'/'~ prefix) | ansible.utils.ipaddr('host/prefix') }}
 {%   endif %}
 {%   if item.ip6.gateway is defined %}
 gateway={{ item.ip6.gateway }}
